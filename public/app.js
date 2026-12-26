@@ -11,14 +11,6 @@ async function kompresFoto(file, maxSide = 1024, quality = 0.8) {
 
 const btnKirim = document.getElementById("btnKirim");
 const statusEl = document.getElementById("status");
-const hasilCard = document.getElementById("hasilCard");
-const hasilText = document.getElementById("hasilText");
-const btnBuka = document.getElementById("btnBuka");
-const qrisInfo = document.getElementById("qrisInfo");
-
-btnBuka.addEventListener("click", () => {
-  qrisInfo.classList.toggle("hidden");
-});
 
 btnKirim.addEventListener("click", async () => {
   const ids = ["face_front", "face_right", "face_left", "body_front", "body_right", "body_left"];
@@ -38,14 +30,13 @@ btnKirim.addEventListener("click", async () => {
       photos[id] = await kompresFoto(document.getElementById(id).files[0]);
     }
 
+    const budget = Number(document.getElementById("budget").value || 2000000);
     statusEl.textContent = "Lagi ngobrol sama 11 tim AI...";
+
     const res = await fetch("/api/makeover", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        budget_total_idr: Number(document.getElementById("budget").value || 2000000),
-        photos,
-      }),
+      body: JSON.stringify({ budget_total_idr: budget, photos }),
     });
 
     const data = await res.json();
@@ -53,10 +44,13 @@ btnKirim.addEventListener("click", async () => {
       throw new Error(data.error || data.reply || "Gagal memproses laporan.");
     }
 
-    hasilText.textContent = data.reply || "Kosong.";
-    hasilCard.classList.remove("hidden");
-    statusEl.textContent = "Yeay! Laporan 20% udah jadi.";
-    hasilCard.scrollIntoView({ behavior: "smooth" });
+    sessionStorage.setItem(
+      "makeover_report",
+      JSON.stringify({ reply: data.reply || "Kosong.", budget })
+    );
+
+    // Pindah ke page baru (tab baru pakai window.open, atau halaman yang sama pakai location.href)
+    window.location.href = "/report.html";
   } catch (err) {
     statusEl.textContent = "Ups, ada kendala: " + (err?.message || err);
   } finally {
