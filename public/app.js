@@ -1,4 +1,4 @@
-async function kompresFoto(file, maxSide = 1024, quality = 0.8) {
+async function kompresFoto(file, maxSide = 900, quality = 0.78) {
   const bitmap = await createImageBitmap(file);
   const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
@@ -6,7 +6,7 @@ async function kompresFoto(file, maxSide = 1024, quality = 0.8) {
   canvas.height = Math.round(bitmap.height * scale);
   canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   const dataUrl = canvas.toDataURL("image/jpeg", quality);
-  return { mime_type: "image/jpeg", base64: dataUrl.split(",")[1] };
+  return { mime_type: "image/jpeg", base64: dataUrl.split(",")[1], dataUrl };
 }
 
 const btnKirim = document.getElementById("btnKirim");
@@ -36,7 +36,12 @@ btnKirim.addEventListener("click", async () => {
     const res = await fetch("/api/makeover", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ budget_total_idr: budget, photos }),
+      body: JSON.stringify({
+        budget_total_idr: budget,
+        photos: Object.fromEntries(
+          ids.map((id) => [id, { mime_type: photos[id].mime_type, base64: photos[id].base64 }])
+        ),
+      }),
     });
 
     const data = await res.json();
@@ -46,10 +51,14 @@ btnKirim.addEventListener("click", async () => {
 
     sessionStorage.setItem(
       "makeover_report",
-      JSON.stringify({ reply: data.reply || "Kosong.", budget })
+      JSON.stringify({
+        structured: data.structured || null,
+        reply: data.reply || "",
+        budget,
+        facePreview: photos.face_front.dataUrl,
+      })
     );
 
-    // Pindah ke page baru (tab baru pakai window.open, atau halaman yang sama pakai location.href)
     window.location.href = "/report.html";
   } catch (err) {
     statusEl.textContent = "Ups, ada kendala: " + (err?.message || err);
