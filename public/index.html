@@ -3,183 +3,105 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Glow Up Studio — Kuesioner 11 Tim &amp; 6 Foto</title>
+  <title>Studio 11 Ahli — Konsultasi Glow Up</title>
   <style>
     :root {
-      --bg: #eef2ec;
-      --card: #ffffff;
-      --ink: #122017;
-      --muted: #56655a;
-      --accent: #b8f14a;
-      --dark: #13271b;
-      --line: #dce4d9;
-      --warn: #fff4d6;
-      --warn-ink: #7a4b00;
+      --bg: #eef2ec; --card: #ffffff; --ink: #122017; --muted: #58675c;
+      --accent: #b8f14a; --dark: #112419; --line: #dce4d9;
+      --ok-bg: #e7f6e9; --ok-ink: #195c2b; --warn-bg: #fff3d1; --warn-ink: #7a4b00;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #f9fbf7, var(--bg));
-      color: var(--ink);
-      padding: 16px;
+      margin: 0; font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #f9fbf7, var(--bg)); color: var(--ink); padding: 16px;
     }
-    .wrap { max-width: 860px; margin: 0 auto; display: grid; gap: 16px; }
+    .wrap { max-width: 900px; margin: 0 auto; display: grid; gap: 16px; }
     .hero {
-      background: linear-gradient(155deg, #1b3626, #0d1811);
-      color: #fff;
-      border-radius: 26px;
-      padding: 22px;
-      box-shadow: 0 14px 34px rgba(12, 23, 16, 0.16);
+      background: linear-gradient(150deg, #193424, #0b150f); color: #fff;
+      border-radius: 28px; padding: 24px; box-shadow: 0 16px 38px rgba(11, 21, 15, 0.18);
     }
     .badge {
-      display: inline-block;
-      background: var(--accent);
-      color: var(--ink);
-      font-weight: 800;
-      font-size: 11px;
-      padding: 4px 11px;
-      border-radius: 999px;
+      display: inline-block; background: var(--accent); color: var(--ink);
+      font-weight: 900; font-size: 11px; padding: 4px 12px; border-radius: 999px;
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow: 0 8px 24px rgba(19, 32, 23, 0.04);
+      background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+      padding: 20px; box-shadow: 0 8px 24px rgba(18, 32, 23, 0.04);
     }
-    .stepper {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
+    .stepper { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .pill {
+      border: 1px solid var(--line); background: #f6f9f5; color: var(--muted);
+      padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
-    .step-pill {
-      border: 1px solid var(--line);
-      background: #f6f9f5;
-      color: var(--muted);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
+    .pill.active { background: var(--dark); color: var(--accent); border-color: var(--dark); }
+    .prog-bg { height: 8px; background: #e6ede3; border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+    .prog-fill { height: 100%; width: 20%; background: linear-gradient(90deg, #6ca82d, var(--accent)); transition: width 0.35s ease; }
+
+    .panel { animation: slideIn 0.32s ease; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .expert-banner {
+      display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center;
+      background: #14261b; color: #fff; border-radius: 20px; padding: 14px; margin-bottom: 14px;
     }
-    .step-pill.active {
-      background: var(--dark);
-      color: var(--accent);
-      border-color: var(--dark);
+    .avatar {
+      width: 56px; height: 56px; border-radius: 16px; background: var(--accent); color: var(--ink);
+      display: grid; place-items: center; font-weight: 900; font-size: 18px;
     }
-    .progress-bg {
-      height: 8px;
-      background: #e6ede3;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 20%;
-      background: linear-gradient(90deg, #6ca82d, var(--accent));
-      transition: width 0.35s ease;
-    }
+    .quote { font-size: 13px; color: #d8e6dc; font-style: italic; margin-top: 3px; }
+
     .budget-box {
-      background: #f4f9f2;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 14px;
+      background: #f4f9f2; border: 1px solid var(--line); border-radius: 20px; padding: 16px; margin-bottom: 14px;
     }
     .budget-val { font-size: 28px; font-weight: 900; color: var(--dark); }
     input[type="range"] { width: 100%; accent-color: #6ca82d; height: 8px; margin: 12px 0 6px; cursor: pointer; }
-    .q-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+
+    .q-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
     .q-card {
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 14px;
-      background: #fbfcfa;
-      display: grid;
-      gap: 8px;
+      border: 1px solid var(--line); border-radius: 18px; padding: 14px; background: #fbfcfa;
+      display: grid; gap: 8px; transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .q-team { font-size: 11px; font-weight: 800; color: #3d6b26; text-transform: uppercase; }
-    .q-title { font-size: 14px; font-weight: 800; }
+    .q-card:hover { transform: translateY(-2px); border-color: #b7c8b3; }
+    .q-meta { font-size: 11px; font-weight: 800; color: #396923; }
+    .q-title { font-size: 14px; font-weight: 800; line-height: 1.35; }
     select, input[type="text"] {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: #fff;
-      font-size: 14px;
-      font-weight: 600;
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line);
+      background: #fff; font-size: 14px; font-weight: 600;
     }
     .btn-idk {
-      border: 1px solid #cbd7c7;
-      background: #fff;
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      justify-self: start;
+      border: 1px solid #cbd7c7; background: #fff; color: var(--muted); border-radius: 999px;
+      padding: 6px 11px; font-size: 11px; font-weight: 800; cursor: pointer; justify-self: start;
     }
     .btn-idk.active { background: var(--dark); color: var(--accent); border-color: var(--dark); }
-    .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 14px; }
     .photo-card {
-      border: 1.5px dashed #b9ccb3;
-      border-radius: 20px;
-      padding: 12px;
-      background: #f8fbf7;
-      display: grid;
-      gap: 8px;
-    }
-    .photo-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .tag-angle {
-      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
-      background: #e6efe2; color: var(--dark);
+      border: 1.5px dashed #b9ccb3; border-radius: 20px; padding: 12px; background: #f8fbf7; display: grid; gap: 8px;
     }
     .stage {
-      position: relative;
-      height: 190px;
-      border-radius: 14px;
-      background: linear-gradient(180deg, #172d20, #0c1710);
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      color: #fff;
+      position: relative; height: 205px; border-radius: 14px;
+      background: linear-gradient(180deg, #172d20, #0c1710); overflow: hidden;
+      display: grid; place-items: center; color: #fff;
     }
-    .stage img {
-      position: relative;
-      z-index: 2;
-      max-width: 100%;
-      max-height: 100%;
-      width: 100%;
-      height: 100%;
-      object-fit: contain; /* ANTI-KEPOTONG */
-      display: none;
-    }
+    .stage img { width: 100%; height: 100%; object-fit: contain; display: none; position: relative; z-index: 2; }
     .stage.has-img img { display: block; }
     .stage.has-img .guide-svg { opacity: 0.14; position: absolute; }
-    .guide-svg { transition: opacity 0.25s ease; }
     .laser {
-      position: absolute; left: 0; right: 0; height: 2px;
-      background: var(--accent); box-shadow: 0 0 10px var(--accent);
-      animation: scanY 2.4s ease-in-out infinite; z-index: 3;
+      position: absolute; left: 0; right: 0; height: 2px; background: var(--accent);
+      box-shadow: 0 0 10px var(--accent); animation: scanY 2.4s ease-in-out infinite; z-index: 3;
     }
     @keyframes scanY { 0%,100% { top: 6%; } 50% { top: 92%; } }
-    .check-note {
-      font-size: 12px; font-weight: 700; padding: 7px 10px; border-radius: 10px;
-      background: #eef4eb; color: #244721;
+    .note { font-size: 12px; font-weight: 700; padding: 7px 10px; border-radius: 10px; background: var(--ok-bg); color: var(--ok-ink); }
+    .note.warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .swap-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mini-btn {
+      border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px;
+      padding: 5px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
     }
-    .check-note.warn { background: var(--warn); color: var(--warn-ink); }
-    .nav-row { display: flex; gap: 10px; justify-content: space-between; margin-top: 16px; flex-wrap: wrap; }
-    .btn-sec {
-      border: 1px solid var(--line); background: #fff; color: var(--ink);
-      border-radius: 999px; padding: 12px 18px; font-weight: 800; cursor: pointer;
-    }
-    .btn-pri {
-      border: 0; background: var(--accent); color: var(--ink);
-      border-radius: 999px; padding: 13px 22px; font-weight: 900; font-size: 15px; cursor: pointer;
-    }
+
+    .nav { display: flex; gap: 10px; justify-content: space-between; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+    .btn-sec { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 12px 18px; font-weight: 800; cursor: pointer; }
+    .btn-pri { border: 0; background: var(--accent); color: var(--ink); border-radius: 999px; padding: 13px 22px; font-weight: 900; font-size: 15px; cursor: pointer; }
     .btn-pri:disabled { opacity: 0.6; cursor: not-allowed; }
     .hidden { display: none; }
     .status { font-size: 13px; color: var(--muted); font-weight: 700; margin-top: 10px; }
@@ -188,19 +110,26 @@
 <body>
   <div class="wrap">
     <div class="hero">
-      <span class="badge">MODE TES GRATIS 100% • KUESIONER 11 TIM (3–5 MENIT)</span>
-      <h1 style="margin:10px 0 6px;font-size:26px;">Glow Up Studio — Konsultasi Mendalam</h1>
+      <span class="badge">MODE TES GRATIS 100% • 11 AHLI (10+ THN)</span>
+      <h1 style="margin:10px 0 6px;font-size:26px;">Konsultasi Glow Up Privat</h1>
       <p style="margin:0;color:#d6e3d9;font-size:14px;line-height:1.5;">
-        Jawab bertahap biar hasilnya detail &amp; siap cetak PDF multi-halaman. Bingung? Klik <b>Belum tahu / Ga tau</b> di bagian mana pun—11 tim AI akan memandu.
+        Bukan form biasa—setiap tahap dipandu ahli berpengalaman. Ada <b>Belum tahu / Ga tau</b> di tiap pertanyaan &amp; audit foto kanan–kiri sebelum laporan PDF dibuat.
       </p>
     </div>
 
     <div class="card">
       <div class="stepper" id="stepper"></div>
-      <div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="prog-bg"><div class="prog-fill" id="progFill"></div></div>
 
-      <!-- STEP 0: Profil & Bujet -->
-      <div class="step-panel" data-step="0">
+      <div class="expert-banner">
+        <div class="avatar" id="expAvatar">11X</div>
+        <div>
+          <div style="font-weight:900;font-size:15px;" id="expName">Dewan 11 Ahli</div>
+          <div class="quote" id="expQuote">“Kita bedah proporsi, warna, dan arah gaya kamu sampai siap dipakai.”</div>
+        </div>
+      </div>
+
+      <div class="panel" data-step="0">
         <div class="budget-box">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
             <div>
@@ -214,57 +143,33 @@
             <span>Rp250rb</span><span>Rp2,5jt</span><span>Rp5jt</span><span>Rp7,5jt</span><span>Rp10jt</span>
           </div>
         </div>
-
-        <div class="q-list">
-          <div class="q-card">
-            <div class="q-team">Identitas Personal</div>
-            <div class="q-title">Nama Panggilan (untuk komplimen di PDF)</div>
-            <input id="q_name" type="text" placeholder="Contoh: Yoga" />
-            <button type="button" class="btn-idk" data-text-target="q_name">Belum tahu / Ga tau</button>
-          </div>
-          <div class="q-card" id="wrap_goal"></div>
-          <div class="q-card" id="wrap_vibe"></div>
-          <div class="q-card" id="wrap_activity"></div>
-        </div>
+        <div class="q-grid" id="step0Grid"></div>
       </div>
 
-      <!-- STEP 1: Rambut & Grooming -->
-      <div class="step-panel hidden" data-step="1">
-        <div class="q-list" id="step1Grid"></div>
-      </div>
+      <div class="panel hidden" data-step="1"><div class="q-grid" id="step1Grid"></div></div>
+      <div class="panel hidden" data-step="2"><div class="q-grid" id="step2Grid"></div></div>
+      <div class="panel hidden" data-step="3"><div class="q-grid" id="step3Grid"></div></div>
 
-      <!-- STEP 2: Warna, Kacamata & Parfum -->
-      <div class="step-panel hidden" data-step="2">
-        <div class="q-list" id="step2Grid"></div>
-      </div>
-
-      <!-- STEP 3: Baju, Tailor & Postur -->
-      <div class="step-panel hidden" data-step="3">
-        <div class="q-list" id="step3Grid"></div>
-      </div>
-
-      <!-- STEP 4: Upload 6 Foto Anti-Kepotong -->
-      <div class="step-panel hidden" data-step="4">
-        <div class="check-note" style="margin-bottom:12px;">
-          <b>Panduan Arah Kanan / Kiri:</b> <b>Wajah Kanan</b> = kepala menoleh ke kanan (terlihat pipi kanan). <b>Badan Kanan</b> = sisi kanan badan menghadap kamera. Foto ditampilkan <b>utuh (tidak dipotong)</b>.
+      <div class="panel hidden" data-step="4">
+        <div class="note" style="margin-bottom:12px;">
+          <b>Cek Arah Kanan–Kiri:</b> Kalau ketuker, pakai tombol <b>Tukar Kanan ↔ Kiri</b> di bawah foto. Setelah diklik <b>Buat Laporan</b>, AI juga akan mengaudit apakah sudut foto sesuai.
         </div>
         <div class="photo-grid" id="photoGrid"></div>
         <div style="margin-top:16px;">
-          <button id="btnKirim" class="btn-pri" type="button" style="width:100%;">Buat Laporan Lengkap 11 Tim (Gratis)</button>
-          <div id="status" class="status">Siap memindai kuesioner &amp; 6 foto kamu.</div>
+          <button id="btnKirim" class="btn-pri" type="button" style="width:100%;">Audit 6 Foto &amp; Buat Laporan 15 Bab (Gratis)</button>
+          <div id="status" class="status">Siap memulai konsultasi.</div>
         </div>
       </div>
 
-      <div class="nav-row">
+      <div class="nav">
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button id="btnPrev" type="button" class="btn-sec">← Sebelumnya</button>
-          <button id="btnAllUnknown" type="button" class="btn-idk">✨ Aku Ga Tau Semua (Auto Glow Up)</button>
+          <button id="btnAllUnknown" type="button" class="btn-idk">✨ Ga Tau Semua (Serahkan ke 11 Ahli)</button>
         </div>
         <button id="btnNext" type="button" class="btn-pri">Lanjut →</button>
       </div>
     </div>
   </div>
-
   <script src="app.js"></script>
 </body>
 </html>
