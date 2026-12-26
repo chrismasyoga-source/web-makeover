@@ -9,33 +9,57 @@ async function kompresFoto(file, maxSide = 1024, quality = 0.8) {
   return { mime_type: "image/jpeg", base64: dataUrl.split(",")[1] };
 }
 
-document.getElementById("btnKirim").addEventListener("click", async () => {
-  const hasil = document.getElementById("hasil");
+const btnKirim = document.getElementById("btnKirim");
+const statusEl = document.getElementById("status");
+const hasilCard = document.getElementById("hasilCard");
+const hasilText = document.getElementById("hasilText");
+const btnBuka = document.getElementById("btnBuka");
+const qrisInfo = document.getElementById("qrisInfo");
+
+btnBuka.addEventListener("click", () => {
+  qrisInfo.classList.toggle("hidden");
+});
+
+btnKirim.addEventListener("click", async () => {
   const ids = ["face_front", "face_right", "face_left", "body_front", "body_right", "body_left"];
 
   for (const id of ids) {
     if (!document.getElementById(id).files[0]) {
-      hasil.textContent = "Kurang foto: " + id;
+      statusEl.textContent = "Aduh, kurang foto: " + id;
       return;
     }
   }
 
-  hasil.textContent = "Mengompres 6 foto...";
-  const photos = {};
-  for (const id of ids) {
-    photos[id] = await kompresFoto(document.getElementById(id).files[0]);
+  btnKirim.disabled = true;
+  try {
+    statusEl.textContent = "Lagi ngecilin 6 foto biar enteng...";
+    const photos = {};
+    for (const id of ids) {
+      photos[id] = await kompresFoto(document.getElementById(id).files[0]);
+    }
+
+    statusEl.textContent = "Lagi ngobrol sama 11 tim AI...";
+    const res = await fetch("/api/makeover", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        budget_total_idr: Number(document.getElementById("budget").value || 2000000),
+        photos,
+      }),
+    });
+
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || data.reply || "Gagal memproses laporan.");
+    }
+
+    hasilText.textContent = data.reply || "Kosong.";
+    hasilCard.classList.remove("hidden");
+    statusEl.textContent = "Yeay! Laporan 20% udah jadi.";
+    hasilCard.scrollIntoView({ behavior: "smooth" });
+  } catch (err) {
+    statusEl.textContent = "Ups, ada kendala: " + (err?.message || err);
+  } finally {
+    btnKirim.disabled = false;
   }
-
-  hasil.textContent = "Mengirim ke server...";
-  const res = await fetch("/api/makeover", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      budget_total_idr: Number(document.getElementById("budget").value || 2000000),
-      photos,
-    }),
-  });
-
-  const text = await res.text();
-  hasil.textContent = text;
 });
