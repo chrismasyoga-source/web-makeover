@@ -15,18 +15,35 @@ export default {
         }
 
         const budget = Number(body.budget_total_idr || 2000000);
-        const goal = body.goal || "All-Rounder";
-        const vibe = body.vibe || "Smart Casual";
-        const hairPref = body.hair_pref || "Fade Rapi";
+        const quizSummary = {
+          budget_total_idr: budget,
+          budget_unknown: Boolean(body.budget_unknown),
+          goal: body.goal || "Belum tahu / Ga tau",
+          vibe: body.vibe || "Belum tahu / Ga tau",
+          hair_pref: body.hair_pref || "Belum tahu / Ga tau",
+          fit_pref: body.fit_pref || "Belum tahu / Ga tau",
+          glasses_pref: body.glasses_pref || "Belum tahu / Ga tau",
+          fragrance_pref: body.fragrance_pref || "Belum tahu / Ga tau",
+          grooming_time: body.grooming_time || "Belum tahu / Ga tau",
+          activity_level: body.activity_level || "Belum tahu / Ga tau",
+        };
 
         const photos = body.photos || {};
-        const keys = ["face_front", "face_right", "face_left", "body_front", "body_right", "body_left"];
+        const keys = [
+          "face_front",
+          "face_right",
+          "face_left",
+          "body_front",
+          "body_right",
+          "body_left",
+        ];
 
         const parts = [
           {
             text: `Kamu adalah tim makeover 11 peran (Fashion Designer, Stylist Artist, Personal Color Analyst, Master Barber, Optical Stylist, Master Tailor, Posture Coach, Skincare/Grooming, Perfumer, Merchandising Curator non-affiliate). Non-medis, tanpa link afiliasi.
-Profil user: bujet Rp${budget}, tujuan "${goal}", vibe "${vibe}", preferensi rambut "${hairPref}".
-Analisis 6 foto ini dan kembalikan HANYA JSON murni dengan struktur:
+Profil kuesioner user: ${JSON.stringify(quizSummary)}.
+Aturan penting: jika ada jawaban "Belum tahu / Ga tau" atau budget_unknown true, ambil keputusan terbaik sendiri untuk memaksimalkan glow up user.
+Analisis 6 foto ini (3 sudut wajah + 3 sudut badan) dan kembalikan HANYA JSON murni (tanpa backtick markdown) dengan struktur persis:
 {
   "headline": "Ringkasan 1 kalimat",
   "face_shape": "...",
@@ -51,7 +68,8 @@ Analisis 6 foto ini dan kembalikan HANYA JSON murni dengan struktur:
     { "item": "Sepatu", "amount": 800000 },
     { "item": "Aksesoris/Parfum", "amount": 250000 }
   ]
-}`,
+}
+Pastikan total amount budget_items kurang lebih sama dengan Rp${budget}.`,
           },
         ];
 
@@ -85,11 +103,18 @@ Analisis 6 foto ini dan kembalikan HANYA JSON murni dengan struktur:
         const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
 
         let structured = null;
-        try { structured = JSON.parse(rawText); } catch { structured = null; }
+        try {
+          structured = JSON.parse(rawText);
+        } catch {
+          structured = null;
+        }
 
         return new Response(
           JSON.stringify({ ok: resp.ok, structured, reply: rawText }),
-          { status: resp.ok ? 200 : resp.status, headers: { "Content-Type": "application/json" } }
+          {
+            status: resp.ok ? 200 : resp.status,
+            headers: { "Content-Type": "application/json" },
+          }
         );
       } catch (err) {
         return new Response(
