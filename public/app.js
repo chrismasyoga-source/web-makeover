@@ -1,180 +1,197 @@
+const STEPS = [
+  "1. Bujet & Tujuan",
+  "2. Rambut & Grooming",
+  "3. Warna & Aroma",
+  "4. Tailor & Postur",
+  "5. 6 Foto",
+];
+
 const QUESTIONS = [
-  {
-    id: "goal",
-    label: "Tujuan Utama Glow Up",
-    sub: "Stylist & Life Coach",
-    options: ["Kerja & Kelihatan Rapi", "Kasual Harian / Nongkrong", "Date / Acara Khusus", "All-Rounder (Kerja + Kasual)"],
-  },
-  {
-    id: "vibe",
-    label: "Vibe Gaya Baju",
-    sub: "Fashion Designer & Merchandising",
-    options: ["Clean Minimalist", "Smart Casual", "Streetwear Rapi", "Classic / Timeless"],
-  },
-  {
-    id: "hair_pref",
-    label: "Arah Potongan Rambut",
-    sub: "Master Barber",
-    options: ["Fade Rapi + Bertekstur", "Pendek & Low Maintenance", "Medium / Agak Panjang", "Undercut / Side Part"],
-  },
-  {
-    id: "fit_pref",
-    label: "Potongan / Fit Pakaian",
-    sub: "Master Tailor & Posture Coach",
-    options: ["Relaxed / Sedikit Longgar", "Regular / Pas Badan", "Boxy / Cropped Modern", "Slim / Terstruktur"],
-  },
-  {
-    id: "glasses_pref",
-    label: "Kacamata / Aksesori Wajah",
-    sub: "Optical Stylist",
-    options: ["Frame Tipis / Metal", "Acetate Tebal", "Tanpa Kacamata"],
-  },
-  {
-    id: "fragrance_pref",
-    label: "Arah Aroma Parfum",
-    sub: "Perfumer",
-    options: ["Segar / Citrus / Aquatic", "Woody / Hangat / Cedar", "Clean / Musk / Sabun"],
-  },
-  {
-    id: "grooming_time",
-    label: "Waktu Grooming Pagi",
-    sub: "Skincare & Grooming Specialist",
-    options: ["Cepat (< 3 menit)", "Sedang (5-10 menit)", "Rutin Lengkap"],
-  },
-  {
-    id: "activity_level",
-    label: "Aktivitas Sehari-hari",
-    sub: "Stylist Artist",
-    options: ["Indoor / AC Kantor", "Campuran Indoor & Outdoor", "Banyak Gerak / Panas"],
-  },
+  { step: 0, wrap: "wrap_goal", id: "goal", team: "Life & Style Coach", title: "Tujuan Utama Glow Up", options: ["Kerja & Kelihatan Rapi", "Kasual Harian", "Date / Acara Khusus", "All-Rounder"] },
+  { step: 0, wrap: "wrap_vibe", id: "vibe", team: "Fashion Designer", title: "Vibe Gaya yang Paling Kamu Suka", options: ["Clean Minimalist", "Smart Casual", "Streetwear Rapi", "Classic / Timeless"] },
+  { step: 0, wrap: "wrap_activity", id: "activity_level", team: "Stylist Artist", title: "Aktivitas & Cuaca Harian", options: ["Indoor / AC Kantor", "Campuran Indoor & Outdoor", "Banyak Gerak / Panas"] },
+
+  { step: 1, grid: "step1Grid", id: "hair_pref", team: "Master Barber", title: "Arah Potongan Rambut", options: ["Fade Rapi + Bertekstur", "Pendek & Low Maintenance", "Medium / Agak Panjang", "Undercut / Side Part"] },
+  { step: 1, grid: "step1Grid", id: "hair_texture", team: "Master Barber", title: "Karakter Rambut Asli Kamu", options: ["Lurus Tipis", "Lurus Tebal", "Bergelombang", "Keriting"] },
+  { step: 1, grid: "step1Grid", id: "facial_hair", team: "Master Barber", title: "Jenggot / Kumis", options: ["Bersih Cukur Habis", "Stubble Tipis Rapi", "Kumis & Jenggot Terawat"] },
+  { step: 1, grid: "step1Grid", id: "grooming_time", team: "Skincare & Grooming", title: "Waktu Grooming Pagi", options: ["Cepat (< 3 menit)", "Sedang (5-10 menit)", "Rutin Lengkap"] },
+
+  { step: 2, grid: "step2Grid", id: "color_comfort", team: "Personal Color Analyst", title: "Keluarga Warna yang Nyaman Dipakai", options: ["Earth Tone (Olive/Cokelat)", "Monokrom (Hitam/Putih/Abu)", "Biru & Navy", "Pastel / Soft"] },
+  { step: 2, grid: "step2Grid", id: "color_avoid_known", team: "Personal Color Analyst", title: "Warna yang Bikin Kamu Merasa Kusam", options: ["Neon Terang", "Putih Polos / Pucat", "Kuning / Orange Terang", "Merah Terang"] },
+  { step: 2, grid: "step2Grid", id: "glasses_pref", team: "Optical Stylist", title: "Kacamata / Aksesori Wajah", options: ["Frame Tipis / Metal", "Acetate Tebal", "Tanpa Kacamata"] },
+  { step: 2, grid: "step2Grid", id: "fragrance_pref", team: "Perfumer", title: "Arah Aroma Parfum", options: ["Segar / Citrus / Aquatic", "Woody / Hangat / Cedar", "Clean / Musk / Sabun"] },
+
+  { step: 3, grid: "step3Grid", id: "fit_pref", team: "Master Tailor", title: "Potongan / Fit Pakaian", options: ["Relaxed / Sedikit Longgar", "Regular / Pas Badan", "Boxy / Cropped Modern", "Slim / Terstruktur"] },
+  { step: 3, grid: "step3Grid", id: "tailor_issue", team: "Master Tailor", title: "Kendala Baju / Celana Selama Ini", options: ["Celana Terlalu Panjang", "Bahu Sempit / Ketat", "Kaus Mudah Melar", "Tidak Ada Kendala"] },
+  { step: 3, grid: "step3Grid", id: "posture_goal", team: "Posture Coach", title: "Fokus Perbaikan Postur", options: ["Bahu Nggak Membungkuk", "Leher Lebih Tegak", "Berdiri Lebih Seimbang"] },
+  { step: 3, grid: "step3Grid", id: "shoe_pref", team: "Merchandising Curator", title: "Sepatu Andalan Harian", options: ["Clean Sneakers", "Loafers / Derby", "Boots / Chunky"] },
 ];
 
 const PHOTOS = [
-  { id: "face_front", title: "1. Wajah Depan", hint: "Lurus ke kamera, bahu rata", mode: "face", angle: "0°" },
-  { id: "face_right", title: "2. Wajah Kanan", hint: "Miring ~45° ke kanan", mode: "face", angle: "R" },
-  { id: "face_left", title: "3. Wajah Kiri", hint: "Miring ~45° ke kiri", mode: "face", angle: "L" },
-  { id: "body_front", title: "4. Badan Depan", hint: "Lutut–kepala terlihat, berdiri tegak", mode: "body", angle: "0°" },
-  { id: "body_right", title: "5. Badan Kanan", hint: "Samping kanan, lengan rileks", mode: "body", angle: "R" },
-  { id: "body_left", title: "6. Badan Kiri", hint: "Samping kiri, lengan rileks", mode: "body", angle: "L" },
+  { id: "face_front", title: "1. Wajah Depan", angle: "0° Depan", hint: "Lurus ke kamera, bahu rata", mode: "face", rot: 0 },
+  { id: "face_right", title: "2. Wajah Kanan", angle: "Sisi Kanan", hint: "Menoleh ke kanan (~45°)", mode: "face", rot: 14 },
+  { id: "face_left", title: "3. Wajah Kiri", angle: "Sisi Kiri", hint: "Menoleh ke kiri (~45°)", mode: "face", rot: -14 },
+  { id: "body_front", title: "4. Badan Depan", angle: "0° Depan", hint: "Kepala–lutut terlihat, tegak", mode: "body", rot: 0 },
+  { id: "body_right", title: "5. Badan Kanan", angle: "Sisi Kanan", hint: "Samping kanan ke kamera", mode: "body", rot: 12 },
+  { id: "body_left", title: "6. Badan Kiri", angle: "Sisi Kiri", hint: "Samping kiri ke kamera", mode: "body", rot: -12 },
 ];
 
-const quizGrid = document.getElementById("quizGrid");
-const photoGrid = document.getElementById("photoGrid");
+let currentStep = 0;
+let budgetUnknown = false;
+
+const stepper = document.getElementById("stepper");
+const progressFill = document.getElementById("progressFill");
+const btnPrev = document.getElementById("btnPrev");
+const btnNext = document.getElementById("btnNext");
 const budgetInput = document.getElementById("budget");
 const budgetDisplay = document.getElementById("budgetDisplay");
 const btnBudgetUnknown = document.getElementById("btnBudgetUnknown");
-const btnAllUnknown = document.getElementById("btnAllUnknown");
 
-let budgetUnknown = false;
-
-function formatRp(n) {
-  return "Rp" + Number(n).toLocaleString("id-ID");
+function renderStep() {
+  stepper.innerHTML = STEPS.map(
+    (label, i) => `<button type="button" class="step-pill ${i === currentStep ? "active" : ""}" data-step-btn="${i}">${label}</button>`
+  ).join("");
+  document.querySelectorAll(".step-panel").forEach((panel) => {
+    panel.classList.toggle("hidden", Number(panel.dataset.step) !== currentStep);
+  });
+  progressFill.style.width = ((currentStep + 1) / STEPS.length) * 100 + "%";
+  btnPrev.disabled = currentStep === 0;
+  btnNext.classList.toggle("hidden", currentStep === STEPS.length - 1);
 }
 
-function updateBudgetLabel() {
+stepper.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-step-btn]");
+  if (!b) return;
+  currentStep = Number(b.dataset.stepBtn);
+  renderStep();
+});
+btnPrev.addEventListener("click", () => { if (currentStep > 0) { currentStep--; renderStep(); } });
+btnNext.addEventListener("click", () => { if (currentStep < STEPS.length - 1) { currentStep++; renderStep(); } });
+
+function updateBudget() {
   budgetDisplay.textContent = budgetUnknown
     ? "Belum tahu → Auto Rp2.000.000"
-    : formatRp(budgetInput.value);
+    : "Rp" + Number(budgetInput.value).toLocaleString("id-ID");
   btnBudgetUnknown.classList.toggle("active", budgetUnknown);
 }
-
-budgetInput.addEventListener("input", () => {
-  budgetUnknown = false;
-  updateBudgetLabel();
-});
-
+budgetInput.addEventListener("input", () => { budgetUnknown = false; updateBudget(); });
 btnBudgetUnknown.addEventListener("click", () => {
   budgetUnknown = !budgetUnknown;
   if (budgetUnknown) budgetInput.value = 2000000;
-  updateBudgetLabel();
+  updateBudget();
 });
 
 QUESTIONS.forEach((q) => {
-  const card = document.createElement("div");
-  card.className = "q-card";
-  const optsHtml = [
-    ...q.options.map((o) => `<option value="${o}">${o}</option>`),
-    `<option value="Belum tahu / Ga tau">Belum tahu / Ga tau</option>`,
-  ].join("");
-
-  card.innerHTML = `
-    <div class="q-label">${q.label}</div>
-    <div class="q-sub">${q.sub}</div>
-    <select id="q_${q.id}">${optsHtml}</select>
-    <button type="button" class="ghost-btn" data-target="q_${q.id}">Belum tahu / Ga tau</button>
+  const target = q.wrap ? document.getElementById(q.wrap) : document.getElementById(q.grid);
+  if (!q.wrap) {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    target.appendChild(card);
+    q._el = card;
+  } else {
+    q._el = target;
+  }
+  const opts = [...q.options, "Belum tahu / Ga tau"]
+    .map((o) => `<option value="${o}">${o}</option>`)
+    .join("");
+  q._el.innerHTML = `
+    <div class="q-team">${q.team}</div>
+    <div class="q-title">${q.title}</div>
+    <select id="q_${q.id}">${opts}</select>
+    <button type="button" class="btn-idk" data-sel="q_${q.id}">Belum tahu / Ga tau</button>
   `;
-  quizGrid.appendChild(card);
 });
 
-quizGrid.addEventListener("click", (e) => {
-  const btn = e.target.closest(".ghost-btn");
-  if (!btn) return;
-  const sel = document.getElementById(btn.dataset.target);
-  sel.value = "Belum tahu / Ga tau";
-  btn.classList.add("active");
+document.addEventListener("click", (e) => {
+  const selBtn = e.target.closest("[data-sel]");
+  if (selBtn) {
+    const el = document.getElementById(selBtn.dataset.sel);
+    el.value = "Belum tahu / Ga tau";
+    selBtn.classList.add("active");
+    return;
+  }
+  const txtBtn = e.target.closest("[data-text-target]");
+  if (txtBtn) {
+    const inp = document.getElementById(txtBtn.dataset.textTarget);
+    inp.value = "Belum tahu / Ga tau";
+    txtBtn.classList.add("active");
+  }
 });
 
-quizGrid.addEventListener("change", (e) => {
-  if (e.target.tagName !== "SELECT") return;
-  const btn = quizGrid.querySelector(`[data-target="${e.target.id}"]`);
-  if (btn) btn.classList.toggle("active", e.target.value === "Belum tahu / Ga tau");
-});
-
-btnAllUnknown.addEventListener("click", () => {
+document.getElementById("btnAllUnknown").addEventListener("click", () => {
   QUESTIONS.forEach((q) => {
-    const sel = document.getElementById("q_" + q.id);
-    sel.value = "Belum tahu / Ga tau";
-    const btn = quizGrid.querySelector(`[data-target="q_${q.id}"]`);
+    const el = document.getElementById("q_" + q.id);
+    el.value = "Belum tahu / Ga tau";
+    const btn = document.querySelector(`[data-sel="q_${q.id}"]`);
     if (btn) btn.classList.add("active");
   });
+  document.getElementById("q_name").value = "Belum tahu / Ga tau";
   budgetUnknown = true;
   budgetInput.value = 2000000;
-  updateBudgetLabel();
+  updateBudget();
 });
 
-function guideSvg(mode, angle) {
-  const rot = angle === "R" ? 14 : angle === "L" ? -14 : 0;
+function guideSvg(mode, rot) {
   if (mode === "face") {
     return `
-      <svg width="88" height="106" viewBox="0 0 88 106" class="rot-anim" style="transform:rotate(${rot}deg)">
-        <ellipse cx="44" cy="48" rx="25" ry="33" fill="none" stroke="#b8f14a" stroke-width="2.5" stroke-dasharray="5 4"/>
-        <circle cx="34" cy="43" r="2.5" fill="#fff"/>
-        <circle cx="54" cy="43" r="2.5" fill="#fff"/>
-        <path d="M35 64 Q44 71 53 64" fill="none" stroke="#b8f14a" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M18 98 Q44 82 70 98" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5"/>
+      <svg width="92" height="112" viewBox="0 0 92 112" class="guide-svg" style="transform:rotate(${rot}deg)">
+        <ellipse cx="46" cy="52" rx="26" ry="35" fill="none" stroke="#b8f14a" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <circle cx="35" cy="46" r="2.6" fill="#fff"/>
+        <circle cx="57" cy="46" r="2.6" fill="#fff"/>
+        <path d="M36 68 Q46 75 56 68" fill="none" stroke="#b8f14a" stroke-width="2.2" stroke-linecap="round"/>
       </svg>`;
   }
   return `
-    <svg width="88" height="114" viewBox="0 0 88 114" class="rot-anim" style="transform:rotate(${rot}deg)">
-      <circle cx="44" cy="20" r="11" fill="none" stroke="#b8f14a" stroke-width="2.2"/>
-      <path d="M22 44 Q44 35 66 44 L70 72 L58 72 L58 106 L46 106 L46 76 L42 76 L42 106 L30 106 L30 72 L18 72 Z"
+    <svg width="92" height="122" viewBox="0 0 92 122" class="guide-svg" style="transform:rotate(${rot}deg)">
+      <circle cx="46" cy="20" r="11" fill="none" stroke="#b8f14a" stroke-width="2.2"/>
+      <path d="M23 45 Q46 36 69 45 L74 75 L60 75 L60 114 L48 114 L48 80 L44 80 L44 114 L32 114 L32 75 L18 75 Z"
         fill="none" stroke="#b8f14a" stroke-width="2.2" stroke-dasharray="5 3"/>
     </svg>`;
 }
 
+const photoGrid = document.getElementById("photoGrid");
 PHOTOS.forEach((p) => {
   const card = document.createElement("div");
   card.className = "photo-card";
   card.innerHTML = `
-    <div style="font-size:13px;font-weight:800;">${p.title}</div>
-    <div class="guide-stage" id="stage_${p.id}">
-      <div class="scan-line"></div>
-      ${guideSvg(p.mode, p.angle)}
-      <img id="prev_${p.id}" alt="${p.title}" />
-      <div class="guide-hint">${p.hint}</div>
+    <div class="photo-head">
+      <strong style="font-size:13px;">${p.title}</strong>
+      <span class="tag-angle">${p.angle}</span>
     </div>
+    <div class="stage" id="stage_${p.id}">
+      <div class="laser"></div>
+      ${guideSvg(p.mode, p.rot)}
+      <img id="prev_${p.id}" alt="${p.title}" />
+    </div>
+    <div class="check-note" id="note_${p.id}">${p.hint}</div>
     <input id="${p.id}" type="file" accept="image/*" style="font-size:12px;" />
   `;
   photoGrid.appendChild(card);
 
-  const input = card.querySelector("input");
-  const stage = card.querySelector(".guide-stage");
+  const inp = card.querySelector("input");
+  const stage = card.querySelector(".stage");
   const img = card.querySelector("img");
-  input.addEventListener("change", () => {
-    const file = input.files[0];
+  const note = card.querySelector(".check-note");
+
+  inp.addEventListener("change", () => {
+    const file = inp.files[0];
     if (!file) return;
-    img.src = URL.createObjectURL(file);
+    const url = URL.createObjectURL(file);
+    img.src = url;
     stage.classList.add("has-img");
+
+    const probe = new Image();
+    probe.onload = () => {
+      const ratio = probe.width / probe.height;
+      if (p.mode === "body" && ratio > 1.05) {
+        note.textContent = "⚠️ Foto badan landscape—pastikan kepala sampai kaki tidak terpotong.";
+        note.classList.add("warn");
+      } else {
+        note.textContent = `✓ Terpilih (${probe.width}x${probe.height}). Cek arah ${p.angle} sudah sesuai.`;
+        note.classList.remove("warn");
+      }
+    };
+    probe.src = url;
   });
 });
 
@@ -205,34 +222,27 @@ btnKirim.addEventListener("click", async () => {
   try {
     statusEl.textContent = "Lagi ngecilin 6 foto biar enteng...";
     const photos = {};
-    for (const id of ids) {
-      photos[id] = await kompresFoto(document.getElementById(id).files[0]);
-    }
+    for (const id of ids) photos[id] = await kompresFoto(document.getElementById(id).files[0]);
 
     const quiz = {
+      name: document.getElementById("q_name").value.trim() || "Belum tahu / Ga tau",
       budget_total_idr: budgetUnknown ? 2000000 : Number(budgetInput.value),
       budget_unknown: budgetUnknown,
     };
-    QUESTIONS.forEach((q) => {
-      quiz[q.id] = document.getElementById("q_" + q.id).value;
-    });
+    QUESTIONS.forEach((q) => { quiz[q.id] = document.getElementById("q_" + q.id).value; });
 
-    statusEl.textContent = "Lagi diskusi sama 11 tim AI...";
+    statusEl.textContent = "Lagi diskusi mendalam sama 11 tim AI...";
     const res = await fetch("/api/makeover", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...quiz,
-        photos: Object.fromEntries(
-          ids.map((id) => [id, { mime_type: photos[id].mime_type, base64: photos[id].base64 }])
-        ),
+        photos: Object.fromEntries(ids.map((id) => [id, { mime_type: photos[id].mime_type, base64: photos[id].base64 }])),
       }),
     });
 
     const data = await res.json();
-    if (!res.ok || !data.ok) {
-      throw new Error(data.error || data.reply || "Gagal memproses laporan.");
-    }
+    if (!res.ok || !data.ok) throw new Error(data.error || data.reply || "Gagal memproses laporan.");
 
     sessionStorage.setItem(
       "makeover_report",
@@ -251,4 +261,5 @@ btnKirim.addEventListener("click", async () => {
   }
 });
 
-updateBudgetLabel();
+updateBudget();
+renderStep();
