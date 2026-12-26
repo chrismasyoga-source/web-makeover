@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Makeover Kamu</title>
+  <style>
+    :root {
+      --bg: #f4f6f2;
+      --card: #ffffff;
+      --ink: #162019;
+      --muted: #5a665d;
+      --accent: #b8f14a;
+      --line: #e1e6de;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 16px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; display: grid; gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    }
+    .hero {
+      background: linear-gradient(160deg, #1b3324, #0f1b13);
+      color: #fff;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .btn-back {
+      text-decoration: none;
+      background: #eef3ec;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+    .report-body {
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.65;
+      font-size: 15px;
+      background: #f8faf7;
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid var(--line);
+    }
+    .locked {
+      background: #142219;
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .locked ul { margin: 8px 0 14px; padding-left: 18px; color: #d8e2da; font-size: 14px; }
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--accent);
+      color: var(--ink);
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <a class="btn-back" href="/">← Upload Ulang 6 Foto</a>
+      <span id="budgetLabel" style="font-size:13px;color:#5a665d;font-weight:600;"></span>
+    </div>
+
+    <div class="card hero">
+      <span class="badge">HASIL 20% TERBUKA • 11 TIM</span>
+      <h1 style="margin:10px 0 4px;font-size:24px;">Laporan Gaya Kamu</h1>
+      <p style="color:#d6e0d8;margin:0;font-size:14px;">
+        Ini cuplikan awal sebelum kamu buka versi lengkap 100%.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 10px;font-size:18px;">Ringkasan Awal Tim Makeover</h2>
+      <div id="hasilText" class="report-body">Memuat laporan...</div>
+    </div>
+
+    <div class="locked">
+      <span class="badge">TERKUNCI 80% • RP30.000 QRIS</span>
+      <h3 style="margin:8px 0 4px;">Mau Buka Laporan Lengkap 100%?</h3>
+      <ul>
+        <li>Panduan potong rambut persis buat bilang ke barber (cm + sisi + styling)</li>
+        <li>Palet warna lengkap (Cocok ✓ &amp; Hindari ✗) + kacamata &amp; parfum</li>
+        <li>Analisis 3 sudut badan + catatan permak/tailor</li>
+        <li>Daftar kata kunci belanja Shopee (non-affiliate) sesuai bujet</li>
+      </ul>
+      <button id="btnBuka" type="button">Lihat Info Buka 100% (QRIS)</button>
+      <div id="qrisInfo" class="hidden" style="margin-top:10px;font-size:13px;color:#e6efe8;">
+        Nanti di sini kita tempel gambar QRIS kamu ya sayang!
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const raw = sessionStorage.getItem("makeover_report");
+    const hasilText = document.getElementById("hasilText");
+    const budgetLabel = document.getElementById("budgetLabel");
+
+    if (!raw) {
+      hasilText.textContent = "Belum ada laporan tersimpan. Yuk balik ke halaman depan dan upload 6 foto dulu!";
+    } else {
+      try {
+        const data = JSON.parse(raw);
+        hasilText.textContent = data.reply || "Kosong.";
+        if (data.budget) {
+          budgetLabel.textContent = "Bujet: Rp" + Number(data.budget).toLocaleString("id-ID");
+        }
+      } catch {
+        hasilText.textContent = raw;
+      }
+    }
+
+    document.getElementById("btnBuka").addEventListener("click", () => {
+      document.getElementById("qrisInfo").classList.toggle("hidden");
+    });
+  </script>
+</body>
+</html>
