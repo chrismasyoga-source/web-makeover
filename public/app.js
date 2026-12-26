@@ -55,7 +55,7 @@ btnKirim.addEventListener("click", async () => {
 
     hasilText.textContent = data.reply || "Kosong.";
     hasilCard.classList.remove("hidden");
-    statusEl.textContent = "Yeay! Laporan free udah jadi.";
+    statusEl.textContent = "Yeay! Laporan 20% udah jadi.";
     hasilCard.scrollIntoView({ behavior: "smooth" });
   } catch (err) {
     statusEl.textContent = "Ups, ada kendala: " + (err?.message || err);
