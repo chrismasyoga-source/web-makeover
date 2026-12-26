@@ -3,113 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Web Makeover — Laporan Gaya</title>
+  <title>Web Makeover — Mode Gratis 100%</title>
   <style>
     :root {
-      --bg: #f4f6f2;
-      --card: #ffffff;
-      --ink: #162019;
-      --muted: #5a665d;
-      --accent: #b8f14a;
-      --dark: #16281d;
-      --line: #e1e6de;
+      --bg: #f4f6f2; --card: #fff; --ink: #162019; --muted: #5a665d;
+      --accent: #b8f14a; --line: #dfe6dc;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      padding: 16px;
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--ink); padding: 16px; }
+    .wrap { max-width: 720px; margin: 0 auto; display: grid; gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; }
+    .hero { background: linear-gradient(155deg, #1b3324, #0e1a12); color: #fff; }
+    .badge { display: inline-block; background: var(--accent); color: var(--ink); font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 999px; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line);
+      font-size: 14px; background: #fff; margin-bottom: 10px;
     }
-    .wrap { max-width: 680px; margin: 0 auto; display: grid; gap: 14px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.04);
-    }
-    .hero {
-      background: linear-gradient(160deg, #1b3324, #0f1b13);
-      color: #fff;
-    }
-    .badge {
-      display: inline-block;
-      background: var(--accent);
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    h1 { margin: 10px 0 6px; font-size: 24px; }
-    p.muted { color: var(--muted); margin: 4px 0 12px; font-size: 14px; }
-    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-    .field {
-      border: 1px dashed #cbd5c7;
-      border-radius: 12px;
-      padding: 10px;
-      background: #fafbf9;
-      font-size: 13px;
-    }
-    .field label { display: block; font-weight: 600; margin-bottom: 4px; }
-    input[type="number"] {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      font-size: 15px;
-      margin-bottom: 10px;
-    }
+    .field { border: 1px dashed #c8d3c4; border-radius: 12px; padding: 10px; background: #fafbf9; }
+    .field input { margin-bottom: 0; padding: 6px; border: 0; background: transparent; }
     button {
-      width: 100%;
-      border: 0;
-      border-radius: 999px;
-      padding: 13px 18px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      background: var(--accent);
-      color: var(--ink);
+      width: 100%; border: 0; border-radius: 999px; padding: 14px 18px;
+      font-size: 15px; font-weight: 800; cursor: pointer; background: var(--accent); color: var(--ink);
     }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    button:disabled { opacity: 0.6; }
     .status { font-size: 13px; color: var(--muted); margin-top: 8px; }
-    .section-title { font-size: 16px; font-weight: 700; margin: 0 0 8px; }
-    .report-body {
-      white-space: pre-wrap;
-      line-height: 1.55;
-      font-size: 14px;
-      background: #f8faf7;
-      border-radius: 14px;
-      padding: 14px;
-      border: 1px solid var(--line);
-    }
-    .locked {
-      background: #142219;
-      color: #fff;
-      border-radius: 18px;
-      padding: 16px;
-    }
-    .locked ul { margin: 8px 0 14px; padding-left: 18px; color: #d8e2da; font-size: 14px; }
-    .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="card hero">
-      <span class="badge">GRATIS 20% TEASER • 11 TIM</span>
-      <h1>Cek Gaya & Makeover Kamu</h1>
-      <p style="color:#d6e0d8;margin:0;font-size:14px;">
-        Upload 6 foto (3 wajah, 3 badan) buat dapetin ringkasan warna, rambut, dan 1 outfit awal.
+      <span class="badge">MODE TES GRATIS 100% • 11 TIM</span>
+      <h1 style="margin:8px 0 4px;">Makeover Lengkap (Cek Dulu)</h1>
+      <p style="margin:0;color:#d6e0d8;font-size:14px;">
+        Isi kuesioner singkat + 6 foto biar AI bikin laporan penuh (warna, barber script, tailor, parfum, &amp; kata kunci Shopee).
       </p>
     </div>
 
     <div class="card">
-      <div class="section-title">1. Isi Bujet & 6 Foto</div>
-      <label for="budget" style="font-size:13px;font-weight:600;">Bujet Total (Rp)</label>
-      <input id="budget" type="number" value="2000000" min="100000" step="50000" />
+      <h2 style="margin:0 0 10px;font-size:17px;">1. Kuesioner Singkat</h2>
+      <div class="grid2">
+        <div>
+          <label for="budget">Bujet Total (Rp)</label>
+          <input id="budget" type="number" value="2000000" min="100000" step="50000" />
+        </div>
+        <div>
+          <label for="goal">Tujuan Utama</label>
+          <select id="goal">
+            <option value="Kerja & Kelihatan Rapi">Kerja &amp; Kelihatan Rapi</option>
+            <option value="Kasual Harian / Nongkrong">Kasual Harian / Nongkrong</option>
+            <option value="Date / Acara Khusus">Date / Acara Khusus</option>
+            <option value="All-Rounder (Kerja + Kasual)">All-Rounder (Kerja + Kasual)</option>
+          </select>
+        </div>
+        <div>
+          <label for="vibe">Vibe Gaya yang Disuka</label>
+          <select id="vibe">
+            <option value="Clean Minimalist">Clean Minimalist</option>
+            <option value="Smart Casual">Smart Casual</option>
+            <option value="Streetwear Rapi">Streetwear Rapi</option>
+            <option value="Classic / Timeless">Classic / Timeless</option>
+          </select>
+        </div>
+        <div>
+          <label for="hair_pref">Preferensi Rambut</label>
+          <select id="hair_pref">
+            <option value="Pendek & Low Maintenance">Pendek &amp; Low Maintenance</option>
+            <option value="Fade Rapi + Sedikit Bertekstur">Fade Rapi + Sedikit Bertekstur</option>
+            <option value="Medium / Agak Panjang">Medium / Agak Panjang</option>
+          </select>
+        </div>
+      </div>
 
+      <h2 style="margin:12px 0 8px;font-size:17px;">2. Upload 6 Foto (3 Wajah + 3 Badan)</h2>
       <div class="grid2">
         <div class="field"><label>Wajah Depan</label><input id="face_front" type="file" accept="image/*" /></div>
         <div class="field"><label>Wajah Kanan</label><input id="face_right" type="file" accept="image/*" /></div>
@@ -119,31 +86,10 @@
         <div class="field"><label>Badan Kiri</label><input id="body_left" type="file" accept="image/*" /></div>
       </div>
 
-      <div style="margin-top:12px;">
-        <button id="btnKirim" type="button">Buat Laporan 20% Gratis</button>
+      <div style="margin-top:14px;">
+        <button id="btnKirim" type="button">Buat Laporan Lengkap (Gratis)</button>
       </div>
-      <div id="status" class="status">Siap nerima 6 foto kamu.</div>
-    </div>
-
-    <div id="hasilCard" class="card hidden">
-      <span class="badge">HASIL 20% TERBUKA</span>
-      <h2 style="margin:8px 0 6px;font-size:20px;">Ringkasan Awal Tim Makeover</h2>
-      <div id="hasilText" class="report-body"></div>
-
-      <div class="locked" style="margin-top:14px;">
-        <span class="badge">TERKUNCI 80% • RP30.000 QRIS</span>
-        <h3 style="margin:8px 0 4px;">Mau Buka Laporan Lengkap 100%?</h3>
-        <ul>
-          <li>Panduan potong rambut persis buat bilang ke barber (cm + sisi + styling)</li>
-          <li>Palet warna lengkap (Cocok ✓ & Hindari ✗) + kacamata & parfum</li>
-          <li>Analisis 3 sudut badan + catatan permak/tailor</li>
-          <li>Daftar kata kunci belanja Shopee (non-affiliate) sesuai bujet</li>
-        </ul>
-        <button id="btnBuka" type="button">Lihat Info Buka 100% (QRIS)</button>
-        <div id="qrisInfo" class="hidden" style="margin-top:10px;font-size:13px;color:#e6efe8;">
-          Nanti di sini kita tempel gambar QRIS kamu ya sayang. Untuk sekarang, cek dulu hasil 20%-nya udah pas atau belum!
-        </div>
-      </div>
+      <div id="status" class="status">Siap memindai 6 foto &amp; kuesioner kamu.</div>
     </div>
   </div>
 
