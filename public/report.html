@@ -3,96 +3,104 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Laporan Makeover Lengkap (Gratis)</title>
+  <title>Laporan 15 Bab &amp; Before-After (PDF Ready)</title>
   <style>
-    :root {
-      --bg: #f3f5f1; --card: #fff; --ink: #142018; --muted: #5a675d;
-      --accent: #b8f14a; --line: #dfe6dc;
-    }
+    :root { --bg:#eef2ec; --card:#fff; --ink:#122017; --muted:#58675c; --accent:#b8f14a; --line:#dce4d9; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--ink); padding: 16px; }
-    .wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 14px; }
-    .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .back {
-      text-decoration: none; background: #fff; color: var(--ink); border: 1px solid var(--line);
-      padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 13px;
+    body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--ink); padding:16px; }
+    .wrap { max-width:840px; margin:0 auto; display:grid; gap:14px; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .btn { border:1px solid var(--line); background:#fff; color:var(--ink); padding:9px 15px; border-radius:999px; font-weight:800; text-decoration:none; cursor:pointer; font-size:13px; }
+    .btn-pri { background:var(--accent); border:0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:18px; }
+    .hero { background:linear-gradient(155deg,#183223,#0c1610); color:#fff; }
+    .badge { display:inline-block; background:var(--accent); color:var(--ink); font-weight:900; font-size:11px; padding:4px 11px; border-radius:999px; }
+
+    .ba-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px; }
+    @media (max-width:600px) { .ba-grid { grid-template-columns:1fr; } }
+    .ba-box { position:relative; border-radius:18px; overflow:hidden; border:1px solid var(--line); background:#111; min-height:240px; display:grid; place-items:center; }
+    .ba-box img { width:100%; height:260px; object-fit:contain; display:block; }
+    .ba-tag { position:absolute; top:10px; left:10px; z-index:3; background:rgba(0,0,0,0.72); color:#fff; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px; }
+    .after-tint { position:absolute; inset:0; mix-blend-mode:soft-light; opacity:0.65; pointer-events:none; z-index:2; transition:opacity 0.5s ease; }
+
+    .audit-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
+    @media (max-width:640px) { .audit-grid { grid-template-columns:repeat(2,1fr); } }
+    .audit-item { border:1px solid var(--line); border-radius:14px; padding:8px; background:#fafcfa; font-size:12px; }
+    .audit-item img { width:100%; height:96px; object-fit:contain; border-radius:8px; background:#111; }
+    .st-ok { color:#195c2b; font-weight:800; }
+    .st-bad { color:#9b2c2c; font-weight:800; }
+
+    .swatch-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+    .swatch { display:flex; align-items:center; gap:7px; padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:#f8faf7; font-size:13px; font-weight:700; }
+    .dot { width:16px; height:16px; border-radius:50%; border:1px solid rgba(0,0,0,0.15); }
+    .kw { display:inline-block; background:#eef4ea; border:1px solid #d4e2cd; padding:6px 11px; border-radius:999px; font-size:12px; font-weight:800; margin:4px 6px 0 0; }
+    .bar-bg { background:#e9efe6; height:10px; border-radius:999px; overflow:hidden; margin-top:4px; }
+    .bar-fill { height:100%; background:linear-gradient(90deg,#6fa832,#b8f14a); width:0%; transition:width 0.9s ease; }
+
+    .page-break { break-before: page; page-break-before: always; }
+    @media print {
+      body { background:#fff; padding:0; }
+      .no-print { display:none !important; }
+      .card { box-shadow:none; border:1px solid #d0d7ce; }
     }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px; }
-    .hero { background: linear-gradient(155deg, #193122, #0d1711); color: #fff; }
-    .badge { display: inline-block; background: var(--accent); color: var(--ink); font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 999px; }
-    .strip6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px; }
-    @media (max-width: 600px) { .strip6 { grid-template-columns: repeat(3, 1fr); } }
-    .shot { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 3 / 4; border: 1.5px solid rgba(184,241,74,0.6); }
-    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .shot span { position: absolute; left: 4px; right: 4px; bottom: 4px; background: rgba(13,23,17,0.82); color: #fff; font-size: 10px; text-align: center; padding: 2px; border-radius: 999px; }
-    .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-    .swatch { display: flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: #f8faf7; font-size: 13px; font-weight: 600; }
-    .dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.15); }
-    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-    .kw { display: inline-block; background: #eef4ea; border: 1px solid #d5e2ce; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin: 4px 6px 0 0; }
-    .bar-bg { background: #e9efe6; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 4px; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, #6fa832, #b8f14a); width: 0%; transition: width 0.9s ease; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="top">
-      <a class="back" href="/">← Kuesioner &amp; Foto Baru</a>
-      <span id="metaTop" style="font-size:13px;font-weight:700;color:var(--muted);"></span>
+    <div class="top no-print">
+      <a class="btn" href="/">← Ulangi Konsultasi</a>
+      <button id="btnPdf" class="btn btn-pri" type="button">Download / Cetak PDF Multi-Halaman</button>
     </div>
 
     <div class="card hero">
-      <span class="badge">FULL FREE PREVIEW • 11 TIM</span>
-      <h1 id="headline" style="margin:8px 0 4px;font-size:22px;">Memuat laporan...</h1>
-      <p id="subMeta" style="margin:0;color:#cfe0d4;font-size:13px;"></p>
-      <div id="strip6" class="strip6"></div>
+      <span class="badge">FULL FREE TEST • 15 BAB 11 AHLI</span>
+      <h1 id="headline" style="margin:8px 0 4px;font-size:23px;">Memuat laporan...</h1>
+      <p id="compliment" style="margin:0;color:#d6e6dc;font-size:14px;"></p>
     </div>
 
     <div class="card">
-      <h2 style="margin:0 0 6px;font-size:17px;">Palet Warna (Cocok vs Hindari)</h2>
-      <div style="font-size:12px;color:#2c6b27;font-weight:700;">✓ Cocok</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <strong>Simulasi Before vs After (Visual + Tone Guide)</strong>
+        <button id="btnToggleSim" class="btn no-print" type="button">Toggle Overlay After</button>
+      </div>
+      <div class="ba-grid">
+        <div class="ba-box">
+          <span class="ba-tag">BEFORE • FOTO ASLI</span>
+          <img id="beforeImg" alt="Before" />
+        </div>
+        <div class="ba-box">
+          <span class="ba-tag" id="afterTag">AFTER • SIMULASI TONE</span>
+          <div id="afterTint" class="after-tint"></div>
+          <img id="afterImg" alt="After" />
+        </div>
+      </div>
+      <p id="baNote" style="margin:10px 0 0;font-size:13px;color:var(--muted);"></p>
+    </div>
+
+    <div class="card">
+      <strong>Audit 6 Foto (Cek Kanan–Kiri &amp; Kualitas)</strong>
+      <div id="auditGrid" class="audit-grid"></div>
+    </div>
+
+    <div class="card page-break">
+      <strong>Palet Warna (Cocok vs Hindari)</strong>
+      <div style="font-size:12px;color:#195c2b;font-weight:800;margin-top:8px;">✓ Cocok</div>
       <div id="goodColors" class="swatch-row"></div>
-      <div style="font-size:12px;color:#9b2c2c;font-weight:700;margin-top:10px;">✗ Hindari</div>
+      <div style="font-size:12px;color:#9b2c2c;font-weight:800;margin-top:10px;">✗ Hindari</div>
       <div id="avoidColors" class="swatch-row"></div>
+      <div id="chaptersBox" style="margin-top:14px;display:grid;gap:10px;"></div>
     </div>
 
-    <div class="grid2">
-      <div class="card">
-        <h3 style="margin:0 0 6px;font-size:16px;">Barber Script</h3>
-        <p id="barber" style="margin:0;font-size:14px;line-height:1.55;"></p>
-      </div>
-      <div class="card">
-        <h3 style="margin:0 0 6px;font-size:16px;">Tailor &amp; Fit (3 Sudut Badan)</h3>
-        <p id="tailor" style="margin:0;font-size:14px;line-height:1.55;"></p>
-      </div>
-      <div class="card">
-        <h3 style="margin:0 0 6px;font-size:16px;">Kacamata</h3>
-        <p id="optical" style="margin:0;font-size:14px;line-height:1.55;"></p>
-      </div>
-      <div class="card">
-        <h3 style="margin:0 0 6px;font-size:16px;">Parfum</h3>
-        <p id="fragrance" style="margin:0;font-size:14px;line-height:1.55;"></p>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2 style="margin:0 0 8px;font-size:17px;">Rekomendasi Outfit</h2>
-      <div id="outfits" class="grid2"></div>
-    </div>
-
-    <div class="card">
-      <h2 style="margin:0 0 6px;font-size:17px;">Kata Kunci Belanja Shopee (Non-Affiliate)</h2>
-      <div id="keywords"></div>
-    </div>
-
-    <div class="card">
-      <h2 style="margin:0 0 8px;font-size:17px;">Rincian Bujet</h2>
-      <div id="budgetBars"></div>
+    <div class="card page-break">
+      <strong>Kata Kunci Belanja Shopee (Non-Affiliate)</strong>
+      <div id="kwBox" style="margin-top:6px;"></div>
+      <div style="margin-top:16px;"><strong>Alokasi Bujet</strong></div>
+      <div id="budgetBars" style="margin-top:8px;"></div>
     </div>
   </div>
 
   <script>
-    const labels = [
+    const PHOTO_META = [
       ["face_front", "Wajah Depan"], ["face_right", "Wajah Kanan"], ["face_left", "Wajah Kiri"],
       ["body_front", "Badan Depan"], ["body_right", "Badan Kanan"], ["body_left", "Badan Kiri"],
     ];
@@ -102,21 +110,39 @@
       const data = JSON.parse(raw);
       const s = data.structured || {};
       const q = data.quiz || {};
+      const previews = data.photosPreview || {};
       const budget = Number(q.budget_total_idr || 2000000);
 
-      document.getElementById("metaTop").textContent =
-        `Bujet: Rp${budget.toLocaleString("id-ID")} • ${q.vibe || ""}`;
-      document.getElementById("headline").textContent = s.headline || "Laporan Gaya Kamu";
-      document.getElementById("subMeta").textContent =
-        `Wajah: ${s.face_shape || "-"} • Undertone: ${s.skin_undertone || "-"} • Skor: ${s.glow_score_now || "-"} → ${s.glow_score_potential || "-"} • Tujuan: ${q.goal || "-"}`;
+      const nama = q.name && q.name !== "Belum tahu / Ga tau" ? q.name : "Kamu";
+      document.getElementById("headline").textContent = s.headline || `Laporan Glow Up ${nama}`;
+      document.getElementById("compliment").textContent = s.compliment || `Kerangka wajah & proporsi ${nama} punya potensi kuat untuk tampil jauh lebih tajam.`;
 
-      const strip = document.getElementById("strip6");
-      const previews = data.photosPreview || {};
-      labels.forEach(([key, text]) => {
-        const box = document.createElement("div");
-        box.className = "shot";
-        box.innerHTML = `${previews[key] ? `<img src="${previews[key]}" alt="${text}" />` : ""}<span>${text} ✓</span>`;
-        strip.appendChild(box);
+      if (previews.face_front) {
+        document.getElementById("beforeImg").src = previews.face_front;
+        document.getElementById("afterImg").src = previews.face_front;
+      }
+      const tint = document.getElementById("afterTint");
+      tint.style.background = s.after_simulation?.overlay_color || "#3d523a";
+      document.getElementById("afterTag").textContent = "AFTER • " + (s.after_simulation?.overlay_label || "Simulasi");
+      document.getElementById("baNote").textContent =
+        `Before: ${s.before_summary || "-"} | After: ${s.after_simulation?.after_summary || "-"} (Catatan: simulasi tone di browser; edit foto fotorealistik butuh model image-to-image terpisah).`;
+
+      const auditGrid = document.getElementById("auditGrid");
+      const auditMap = s.photo_audit || {};
+      PHOTO_META.forEach(([key, label]) => {
+        const info = auditMap[key] || { status: "ok", note: "Terbaca" };
+        const bad = info.status && info.status !== "ok";
+        const item = document.createElement("div");
+        item.className = "audit-item";
+        item.innerHTML = `
+          ${previews[key] ? `<img src="${previews[key]}" alt="${label}" />` : ""}
+          <div style="margin-top:6px;display:flex;justify-content:space-between;">
+            <strong>${label}</strong>
+            <span class="${bad ? "st-bad" : "st-ok"}">${bad ? info.status.toUpperCase() : "OK ✓"}</span>
+          </div>
+          <div style="color:var(--muted);margin-top:2px;">${info.note || ""}</div>
+        `;
+        auditGrid.appendChild(item);
       });
 
       const fillSwatches = (id, list) => {
@@ -131,20 +157,15 @@
       fillSwatches("goodColors", s.colors_good);
       fillSwatches("avoidColors", s.colors_avoid);
 
-      document.getElementById("barber").textContent = s.barber_script || "-";
-      document.getElementById("tailor").textContent = s.tailor_notes || "-";
-      document.getElementById("optical").textContent = s.optical_tip || "-";
-      document.getElementById("fragrance").textContent = s.fragrance_tip || "-";
-
-      const outfitsBox = document.getElementById("outfits");
-      (s.outfits || []).forEach((o) => {
-        const div = document.createElement("div");
-        div.style.cssText = "border:1px solid var(--line);border-radius:16px;padding:12px;background:#fafbf9;";
-        div.innerHTML = `<strong>${o.name || "Look"}</strong><p style="margin:6px 0 0;font-size:14px;">${o.detail || ""}</p>`;
-        outfitsBox.appendChild(div);
+      const chBox = document.getElementById("chaptersBox");
+      (s.chapters || []).forEach((c) => {
+        const d = document.createElement("div");
+        d.style.cssText = "border:1px solid var(--line);border-radius:14px;padding:12px;background:#fafcfa;";
+        d.innerHTML = `<strong>${c.title}</strong><p style="margin:6px 0 0;font-size:14px;line-height:1.55;">${c.detail}</p>`;
+        chBox.appendChild(d);
       });
 
-      const kwBox = document.getElementById("keywords");
+      const kwBox = document.getElementById("kwBox");
       (s.shopee_keywords || []).forEach((k) => {
         const span = document.createElement("span");
         span.className = "kw";
@@ -152,22 +173,24 @@
         kwBox.appendChild(span);
       });
 
-      const barsBox = document.getElementById("budgetBars");
+      const bBox = document.getElementById("budgetBars");
       (s.budget_items || []).forEach((b, i) => {
         const amt = Number(b.amount || 0);
         const pct = Math.min(100, Math.round((amt / budget) * 100));
         const row = document.createElement("div");
         row.style.marginBottom = "10px";
-        row.innerHTML = `
-          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
-            <span>${b.item}</span><span>Rp${amt.toLocaleString("id-ID")} (${pct}%)</span>
-          </div>
-          <div class="bar-bg"><div class="bar-fill" id="bb-${i}"></div></div>
-        `;
-        barsBox.appendChild(row);
+        row.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;"><span>${b.item}</span><span>Rp${amt.toLocaleString("id-ID")} (${pct}%)</span></div><div class="bar-bg"><div class="bar-fill" id="bb-${i}"></div></div>`;
+        bBox.appendChild(row);
         setTimeout(() => { document.getElementById("bb-" + i).style.width = pct + "%"; }, 200 + i * 120);
       });
     }
+
+    let simOn = true;
+    document.getElementById("btnToggleSim").addEventListener("click", () => {
+      simOn = !simOn;
+      document.getElementById("afterTint").style.opacity = simOn ? "0.65" : "0";
+    });
+    document.getElementById("btnPdf").addEventListener("click", () => window.print());
   </script>
 </body>
 </html>
