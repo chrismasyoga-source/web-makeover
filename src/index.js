@@ -14,50 +14,44 @@ export default {
           );
         }
 
-        const photos = body.photos || {};
-        const keys = [
-          "face_front",
-          "face_right",
-          "face_left",
-          "body_front",
-          "body_right",
-          "body_left",
-        ];
-
         const budget = Number(body.budget_total_idr || 2000000);
+        const goal = body.goal || "All-Rounder";
+        const vibe = body.vibe || "Smart Casual";
+        const hairPref = body.hair_pref || "Fade Rapi";
+
+        const photos = body.photos || {};
+        const keys = ["face_front", "face_right", "face_left", "body_front", "body_right", "body_left"];
 
         const parts = [
           {
-            text: `Kamu adalah tim makeover 11 peran (non-medis, tanpa affiliate). Bujet: Rp${budget}.
-Analisis 6 foto ini dan kembalikan HANYA JSON murni (tanpa backtick markdown) dengan struktur persis:
+            text: `Kamu adalah tim makeover 11 peran (Fashion Designer, Stylist Artist, Personal Color Analyst, Master Barber, Optical Stylist, Master Tailor, Posture Coach, Skincare/Grooming, Perfumer, Merchandising Curator non-affiliate). Non-medis, tanpa link afiliasi.
+Profil user: bujet Rp${budget}, tujuan "${goal}", vibe "${vibe}", preferensi rambut "${hairPref}".
+Analisis 6 foto ini dan kembalikan HANYA JSON murni dengan struktur:
 {
-  "headline": "Kalimat singkat 1 baris daya tarik utama wajah/gaya",
-  "face_shape": "misal Oval / Kotak / Bulat",
-  "skin_undertone": "misal Warm / Cool / Neutral",
+  "headline": "Ringkasan 1 kalimat",
+  "face_shape": "...",
+  "skin_undertone": "...",
   "glow_score_now": 68,
-  "glow_score_potential": 86,
-  "colors_good": [
-    { "name": "Olive Green", "hex": "#556B2F" },
-    { "name": "Warm Beige", "hex": "#D8C3A5" },
-    { "name": "Navy", "hex": "#1B2A4A" }
+  "glow_score_potential": 88,
+  "colors_good": [{ "name": "Olive Green", "hex": "#556B2F" }],
+  "colors_avoid": [{ "name": "Neon Yellow", "hex": "#E6FF00" }],
+  "barber_script": "Kalimat siap ucap ke tukang cukur + ukuran mm/cm + styling",
+  "optical_tip": "Rekomendasi frame kacamata & alasan",
+  "fragrance_tip": "Arah aroma parfum siang/malam",
+  "tailor_notes": "Catatan potongan bahu, panjang baju, dan permak celana dari 3 foto badan",
+  "outfits": [
+    { "name": "Look 1 (Utama)", "detail": "..." },
+    { "name": "Look 2 (Alternatif)", "detail": "..." }
   ],
-  "colors_avoid": [
-    { "name": "Neon Yellow", "hex": "#E6FF00" },
-    { "name": "Baby Pink", "hex": "#F4C2C2" }
-  ],
-  "hair_title": "Nama model rambut utama",
-  "hair_tip": "Penjelasan singkat 1-2 kalimat arah potongan & styling",
-  "outfit_title": "Nama gaya outfit smart casual",
-  "outfit_tip": "Penjelasan singkat padu-padan atasan, bawahan, dan sepatu",
+  "shopee_keywords": ["kata kunci 1", "kata kunci 2", "kata kunci 3", "kata kunci 4"],
   "budget_items": [
     { "item": "Barbershop", "amount": 100000 },
-    { "item": "Kemeja & Kaos", "amount": 400000 },
-    { "item": "Celana Chino", "amount": 350000 },
-    { "item": "Sneakers", "amount": 900000 },
-    { "item": "Aksesoris/Sabuk", "amount": 250000 }
+    { "item": "Atasan", "amount": 450000 },
+    { "item": "Bawahan", "amount": 400000 },
+    { "item": "Sepatu", "amount": 800000 },
+    { "item": "Aksesoris/Parfum", "amount": 250000 }
   ]
-}
-Pastikan total amount kurang lebih sama dengan bujet Rp${budget}.`,
+}`,
           },
         ];
 
@@ -91,18 +85,11 @@ Pastikan total amount kurang lebih sama dengan bujet Rp${budget}.`,
         const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
 
         let structured = null;
-        try {
-          structured = JSON.parse(rawText);
-        } catch {
-          structured = null;
-        }
+        try { structured = JSON.parse(rawText); } catch { structured = null; }
 
         return new Response(
-          JSON.stringify({ ok: resp.ok, reply: rawText, structured }),
-          {
-            status: resp.ok ? 200 : resp.status,
-            headers: { "Content-Type": "application/json" },
-          }
+          JSON.stringify({ ok: resp.ok, structured, reply: rawText }),
+          { status: resp.ok ? 200 : resp.status, headers: { "Content-Type": "application/json" } }
         );
       } catch (err) {
         return new Response(
