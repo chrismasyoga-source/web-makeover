@@ -14,7 +14,6 @@ const statusEl = document.getElementById("status");
 
 btnKirim.addEventListener("click", async () => {
   const ids = ["face_front", "face_right", "face_left", "body_front", "body_right", "body_left"];
-
   for (const id of ids) {
     if (!document.getElementById(id).files[0]) {
       statusEl.textContent = "Aduh, kurang foto: " + id;
@@ -30,14 +29,19 @@ btnKirim.addEventListener("click", async () => {
       photos[id] = await kompresFoto(document.getElementById(id).files[0]);
     }
 
-    const budget = Number(document.getElementById("budget").value || 2000000);
-    statusEl.textContent = "Lagi ngobrol sama 11 tim AI...";
+    const quiz = {
+      budget_total_idr: Number(document.getElementById("budget").value || 2000000),
+      goal: document.getElementById("goal").value,
+      vibe: document.getElementById("vibe").value,
+      hair_pref: document.getElementById("hair_pref").value,
+    };
 
+    statusEl.textContent = "Lagi diskusi sama 11 tim AI...";
     const res = await fetch("/api/makeover", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        budget_total_idr: budget,
+        ...quiz,
         photos: Object.fromEntries(
           ids.map((id) => [id, { mime_type: photos[id].mime_type, base64: photos[id].base64 }])
         ),
@@ -53,12 +57,11 @@ btnKirim.addEventListener("click", async () => {
       "makeover_report",
       JSON.stringify({
         structured: data.structured || null,
-        reply: data.reply || "",
-        budget,
+        quiz,
         photosPreview: Object.fromEntries(ids.map((id) => [id, photos[id].dataUrl])),
       })
     );
-    
+
     window.location.href = "/report.html";
   } catch (err) {
     statusEl.textContent = "Ups, ada kendala: " + (err?.message || err);
