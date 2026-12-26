@@ -55,10 +55,10 @@ btnKirim.addEventListener("click", async () => {
         structured: data.structured || null,
         reply: data.reply || "",
         budget,
-        facePreview: photos.face_front.dataUrl,
+        photosPreview: Object.fromEntries(ids.map((id) => [id, photos[id].dataUrl])),
       })
     );
-
+    
     window.location.href = "/report.html";
   } catch (err) {
     statusEl.textContent = "Ups, ada kendala: " + (err?.message || err);
