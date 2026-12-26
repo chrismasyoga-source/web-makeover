@@ -3,174 +3,123 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Laporan Makeover Kamu</title>
+  <title>Laporan Makeover Lengkap (Gratis)</title>
   <style>
     :root {
-      --bg: #f3f5f1;
-      --card: #ffffff;
-      --ink: #142018;
-      --muted: #5a675d;
-      --accent: #b8f14a;
-      --line: #dfe6dc;
+      --bg: #f3f5f1; --card: #fff; --ink: #142018; --muted: #5a675d;
+      --accent: #b8f14a; --line: #dfe6dc;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      padding: 16px;
-    }
-    .wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 14px; }
-    .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--ink); padding: 16px; }
+    .wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 14px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .back {
-      text-decoration: none; background: #fff; color: var(--ink);
-      border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px;
-      font-weight: 700; font-size: 13px;
+      text-decoration: none; background: #fff; color: var(--ink); border: 1px solid var(--line);
+      padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 13px;
     }
-    .card {
-      background: var(--card); border: 1px solid var(--line);
-      border-radius: 22px; padding: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.04);
-    }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px; }
     .hero { background: linear-gradient(155deg, #193122, #0d1711); color: #fff; }
-    .badge {
-      display: inline-block; background: var(--accent); color: var(--ink);
-      font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 999px;
-    }
-    .strip6 {
-      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px;
-    }
+    .badge { display: inline-block; background: var(--accent); color: var(--ink); font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 999px; }
+    .strip6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px; }
     @media (max-width: 600px) { .strip6 { grid-template-columns: repeat(3, 1fr); } }
-    .shot {
-      position: relative; border-radius: 12px; overflow: hidden;
-      aspect-ratio: 3 / 4; border: 1.5px solid rgba(184,241,74,0.55); background: #101b14;
-    }
+    .shot { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 3 / 4; border: 1.5px solid rgba(184,241,74,0.6); }
     .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .shot span {
-      position: absolute; left: 4px; right: 4px; bottom: 4px;
-      background: rgba(13,23,17,0.82); color: #fff; font-size: 10px;
-      text-align: center; padding: 2px 4px; border-radius: 999px;
-    }
-    .laser {
-      position: absolute; left: 0; right: 0; height: 2px; background: var(--accent);
-      box-shadow: 0 0 10px var(--accent); animation: scan 2.8s ease-in-out infinite;
-    }
-    @keyframes scan { 0%,100% { top: 4%; } 50% { top: 92%; } }
-    .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .swatch {
-      display: flex; align-items: center; gap: 7px; padding: 6px 10px;
-      border-radius: 999px; border: 1px solid var(--line); background: #f8faf7;
-      font-size: 13px; font-weight: 600;
-    }
+    .shot span { position: absolute; left: 4px; right: 4px; bottom: 4px; background: rgba(13,23,17,0.82); color: #fff; font-size: 10px; text-align: center; padding: 2px; border-radius: 999px; }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .swatch { display: flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: #f8faf7; font-size: 13px; font-weight: 600; }
     .dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.15); }
-    .grid-lock { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
-    @media (max-width: 560px) { .grid-lock { grid-template-columns: 1fr; } }
-    .lock-box {
-      position: relative; border-radius: 16px; padding: 14px;
-      background: #142219; color: #fff; overflow: hidden; border: 1px solid #2b4233;
-    }
-    .blur-demo { filter: blur(5px); opacity: 0.65; user-select: none; font-size: 13px; margin-top: 6px; }
-    .pill-lock {
-      display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 800;
-      color: var(--ink); background: var(--accent); padding: 3px 9px; border-radius: 999px;
-    }
-    button {
-      width: 100%; border: 0; border-radius: 999px; padding: 14px 18px;
-      font-size: 15px; font-weight: 800; cursor: pointer; background: var(--accent); color: var(--ink);
-    }
-    .hidden { display: none; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .kw { display: inline-block; background: #eef4ea; border: 1px solid #d5e2ce; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin: 4px 6px 0 0; }
+    .bar-bg { background: #e9efe6; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #6fa832, #b8f14a); width: 0%; transition: width 0.9s ease; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top">
-      <a class="back" href="/">← Upload Ulang 6 Foto</a>
-      <span id="budgetLabel" style="font-size:13px;font-weight:700;color:var(--muted);"></span>
+      <a class="back" href="/">← Kuesioner &amp; Foto Baru</a>
+      <span id="metaTop" style="font-size:13px;font-weight:700;color:var(--muted);"></span>
     </div>
 
     <div class="card hero">
-      <span class="badge">20% TEASER • 6 FOTO TERPINDAI</span>
-      <h1 id="headline" style="margin:8px 0 4px;font-size:22px;">Memindai 6 sudut kamu...</h1>
-      <p id="meta" style="margin:0;color:#cfe0d4;font-size:13px;"></p>
+      <span class="badge">FULL FREE PREVIEW • 11 TIM</span>
+      <h1 id="headline" style="margin:8px 0 4px;font-size:22px;">Memuat laporan...</h1>
+      <p id="subMeta" style="margin:0;color:#cfe0d4;font-size:13px;"></p>
       <div id="strip6" class="strip6"></div>
     </div>
 
     <div class="card">
-      <div style="font-weight:800;font-size:16px;">Cuplikan Warna (20% Gratis)</div>
-      <div style="font-size:12px;color:#2c6b27;font-weight:700;margin-top:8px;">✓ Cocok</div>
+      <h2 style="margin:0 0 6px;font-size:17px;">Palet Warna (Cocok vs Hindari)</h2>
+      <div style="font-size:12px;color:#2c6b27;font-weight:700;">✓ Cocok</div>
       <div id="goodColors" class="swatch-row"></div>
       <div style="font-size:12px;color:#9b2c2c;font-weight:700;margin-top:10px;">✗ Hindari</div>
       <div id="avoidColors" class="swatch-row"></div>
     </div>
 
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:16px;">Barber Script</h3>
+        <p id="barber" style="margin:0;font-size:14px;line-height:1.55;"></p>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:16px;">Tailor &amp; Fit (3 Sudut Badan)</h3>
+        <p id="tailor" style="margin:0;font-size:14px;line-height:1.55;"></p>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:16px;">Kacamata</h3>
+        <p id="optical" style="margin:0;font-size:14px;line-height:1.55;"></p>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:16px;">Parfum</h3>
+        <p id="fragrance" style="margin:0;font-size:14px;line-height:1.55;"></p>
+      </div>
+    </div>
+
     <div class="card">
-      <div style="font-weight:800;font-size:16px;margin-bottom:6px;">80% Laporan Lengkap (Terkunci • Rp30.000 QRIS)</div>
-      <div class="grid-lock">
-        <div class="lock-box">
-          <strong>Barber Script &amp; Ukuran</strong>
-          <div class="blur-demo">Side fade 1.5mm, top 4cm, matte clay arah depan-samping...</div>
-          <span class="pill-lock">🔒 Buka 100%</span>
-        </div>
-        <div class="lock-box">
-          <strong>Kacamata &amp; Parfum</strong>
-          <div class="blur-demo">Frame acetate tipis, woody-citrus untuk siang &amp; malam...</div>
-          <span class="pill-lock">🔒 Buka 100%</span>
-        </div>
-        <div class="lock-box">
-          <strong>Analisis 3 Sudut Badan &amp; Fit</strong>
-          <div class="blur-demo">Panjang hem pas pinggul, catatan permak celana...</div>
-          <span class="pill-lock">🔒 Buka 100%</span>
-        </div>
-        <div class="lock-box">
-          <strong>Kata Kunci Belanja Shopee</strong>
-          <div class="blur-demo">Overshirt linen olive, chino relaxed fit, sneakers...</div>
-          <span class="pill-lock">🔒 Buka 100%</span>
-        </div>
-      </div>
-      <div style="margin-top:14px;">
-        <button id="btnBuka" type="button">Buka Laporan Lengkap 100% (QRIS Rp30.000)</button>
-        <div id="qrisInfo" class="hidden" style="margin-top:10px;font-size:13px;color:var(--muted);">
-          Siap pasang gambar QRIS kamu di sini sayang!
-        </div>
-      </div>
+      <h2 style="margin:0 0 8px;font-size:17px;">Rekomendasi Outfit</h2>
+      <div id="outfits" class="grid2"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 6px;font-size:17px;">Kata Kunci Belanja Shopee (Non-Affiliate)</h2>
+      <div id="keywords"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:17px;">Rincian Bujet</h2>
+      <div id="budgetBars"></div>
     </div>
   </div>
 
   <script>
     const labels = [
-      ["face_front", "Wajah Depan"],
-      ["face_right", "Wajah Kanan"],
-      ["face_left", "Wajah Kiri"],
-      ["body_front", "Badan Depan"],
-      ["body_right", "Badan Kanan"],
-      ["body_left", "Badan Kiri"],
+      ["face_front", "Wajah Depan"], ["face_right", "Wajah Kanan"], ["face_left", "Wajah Kiri"],
+      ["body_front", "Badan Depan"], ["body_right", "Badan Kanan"], ["body_left", "Badan Kiri"],
     ];
 
     const raw = sessionStorage.getItem("makeover_report");
     if (raw) {
       const data = JSON.parse(raw);
       const s = data.structured || {};
-      const budget = Number(data.budget || 2000000);
-      document.getElementById("budgetLabel").textContent = "Bujet: Rp" + budget.toLocaleString("id-ID");
+      const q = data.quiz || {};
+      const budget = Number(q.budget_total_idr || 2000000);
+
+      document.getElementById("metaTop").textContent =
+        `Bujet: Rp${budget.toLocaleString("id-ID")} • ${q.vibe || ""}`;
       document.getElementById("headline").textContent = s.headline || "Laporan Gaya Kamu";
-      document.getElementById("meta").textContent =
-        `Wajah: ${s.face_shape || "-"} • Undertone: ${s.skin_undertone || "-"} • Skor: ${s.glow_score_now || 68} → ${s.glow_score_potential || 86}`;
+      document.getElementById("subMeta").textContent =
+        `Wajah: ${s.face_shape || "-"} • Undertone: ${s.skin_undertone || "-"} • Skor: ${s.glow_score_now || "-"} → ${s.glow_score_potential || "-"} • Tujuan: ${q.goal || "-"}`;
 
       const strip = document.getElementById("strip6");
       const previews = data.photosPreview || {};
-      labels.forEach(([key, text], idx) => {
+      labels.forEach(([key, text]) => {
         const box = document.createElement("div");
         box.className = "shot";
-        const src = previews[key] || "";
-        box.innerHTML = `
-          ${src ? `<img src="${src}" alt="${text}" />` : ""}
-          <div class="laser" style="animation-delay:${idx * 0.25}s"></div>
-          <span>${text} ✓</span>
-        `;
+        box.innerHTML = `${previews[key] ? `<img src="${previews[key]}" alt="${text}" />` : ""}<span>${text} ✓</span>`;
         strip.appendChild(box);
       });
 
-      const fill = (id, list) => {
+      const fillSwatches = (id, list) => {
         const el = document.getElementById(id);
         (list || []).forEach((c) => {
           const d = document.createElement("div");
@@ -179,13 +128,46 @@
           el.appendChild(d);
         });
       };
-      fill("goodColors", s.colors_good);
-      fill("avoidColors", s.colors_avoid);
-    }
+      fillSwatches("goodColors", s.colors_good);
+      fillSwatches("avoidColors", s.colors_avoid);
 
-    document.getElementById("btnBuka").addEventListener("click", () => {
-      document.getElementById("qrisInfo").classList.toggle("hidden");
-    });
+      document.getElementById("barber").textContent = s.barber_script || "-";
+      document.getElementById("tailor").textContent = s.tailor_notes || "-";
+      document.getElementById("optical").textContent = s.optical_tip || "-";
+      document.getElementById("fragrance").textContent = s.fragrance_tip || "-";
+
+      const outfitsBox = document.getElementById("outfits");
+      (s.outfits || []).forEach((o) => {
+        const div = document.createElement("div");
+        div.style.cssText = "border:1px solid var(--line);border-radius:16px;padding:12px;background:#fafbf9;";
+        div.innerHTML = `<strong>${o.name || "Look"}</strong><p style="margin:6px 0 0;font-size:14px;">${o.detail || ""}</p>`;
+        outfitsBox.appendChild(div);
+      });
+
+      const kwBox = document.getElementById("keywords");
+      (s.shopee_keywords || []).forEach((k) => {
+        const span = document.createElement("span");
+        span.className = "kw";
+        span.textContent = k;
+        kwBox.appendChild(span);
+      });
+
+      const barsBox = document.getElementById("budgetBars");
+      (s.budget_items || []).forEach((b, i) => {
+        const amt = Number(b.amount || 0);
+        const pct = Math.min(100, Math.round((amt / budget) * 100));
+        const row = document.createElement("div");
+        row.style.marginBottom = "10px";
+        row.innerHTML = `
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+            <span>${b.item}</span><span>Rp${amt.toLocaleString("id-ID")} (${pct}%)</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" id="bb-${i}"></div></div>
+        `;
+        barsBox.appendChild(row);
+        setTimeout(() => { document.getElementById("bb-" + i).style.width = pct + "%"; }, 200 + i * 120);
+      });
+    }
   </script>
 </body>
 </html>
